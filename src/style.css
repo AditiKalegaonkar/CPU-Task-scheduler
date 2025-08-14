@@ -1,0 +1,225 @@
+/* Import a modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* General Body Styling */
+body {
+    background-color: #f4f7f6; /* Neutral light gray background */
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    color: #1C1678; /* Dark Navy for text */
+}
+
+/* Main container for the application */
+.container {
+    max-width: 800px;
+    width: 100%;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Main heading */
+h1 {
+    color: #1C1678; /* Dark Navy */
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Sections for input and output */
+.input-section, .output-section {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #7BC9FF; /* Sky Blue border */
+    text-align: left;
+}
+
+.output-section h2 {
+    color: #1C1678; /* Dark Navy */
+    text-align: center;
+    margin-top: 0;
+}
+
+/* Label Styling */
+label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+/* Display for slider values */
+label span {
+    font-weight: 600;
+    color: #1C1678;
+    background-color: #A3FFD6; /* Light Mint */
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin-left: 8px;
+}
+
+/* Checkbox specific label */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+/* Custom Checkbox */
+input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #7BC9FF; /* Sky Blue */
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+    position: relative;
+    top: -1px;
+    transition: all 0.2s ease-in-out;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #8576FF; /* Violet */
+    border-color: #8576FF;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✔';
+    color: #ffffff;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+}
+
+/* Custom Range Slider */
+input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    background: #7BC9FF; /* Sky Blue */
+    height: 8px;
+    border-radius: 4px;
+}
+
+input[type="range"]::-moz-range-track {
+    background: #7BC9FF;
+    height: 8px;
+    border-radius: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -6px;
+    background-color: #8576FF; /* Violet */
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    background-color: #8576FF;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Submit Button */
+button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #8576FF; /* Violet */
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #1C1678; /* Dark Navy on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(133, 118, 255, 0.4);
+}
+
+button:disabled {
+    background: #7BC9FF; /* Sky Blue */
+    color: #1C1678;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Status message area - uses a standard error color for good UX */
+#status {
+    text-align: center;
+    margin: -15px 0 15px 0;
+    font-weight: 600;
+    color: #d90429; 
+    min-height: 24px;
+}
+
+/* Output Table Styling */
+.output-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.output-table th, .output-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #7BC9FF; /* Sky Blue border */
+}
+
+.output-table th {
+    background-color: #8576FF; /* Violet */
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.output-table tbody tr:hover {
+    background-color: #A3FFD6; /* Light Mint on hover */
+}
+
+/* Algorithm Title */
+.algorithm-title {
+    color: #1C1678; /* Dark Navy */
+    margin-top: 20px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #8576FF; /* Violet */
+}
+
+/* Placeholder text when no output is found */
+#output p {
+    color: #8576FF; /* Violet */
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}

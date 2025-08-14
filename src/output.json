@@ -1,0 +1,23 @@
+{
+  "FCFS": [
+    {"name":"P1","start_time":0,"finish_time":1},
+    {"name":"P2","start_time":1,"finish_time":7},
+    {"name":"P3","start_time":7,"finish_time":13},
+    {"name":"P4","start_time":13,"finish_time":16},
+    {"name":"P5","start_time":16,"finish_time":19} 
+  ],
+  "Round robin": [
+    {"name":"P1","start_time":0,"finish_time":1},
+    {"name":"P4","start_time":13,"finish_time":14},
+    {"name":"P5","start_time":16,"finish_time":15},
+    {"name":"P2","start_time":1,"finish_time":17},
+    {"name":"P3","start_time":7,"finish_time":19} 
+  ],
+  "Priority": [
+    {"name":"P1","start_time":0,"finish_time":1},
+    {"name":"P5","start_time":1,"finish_time":4},
+    {"name":"P3","start_time":4,"finish_time":10},
+    {"name":"P4","start_time":10,"finish_time":13},
+    {"name":"P2","start_time":13,"finish_time":19} 
+  ]
+}
