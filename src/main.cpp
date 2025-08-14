@@ -104,24 +104,53 @@ void priority_scheduling(vector<Task> &tasks)
     }
 }
 
+void printMetrics(const vector<Task> &tasks)
+{
+    double totalTAT = 0, totalWT = 0, totalRT = 0;
+    int n = tasks.size();
+
+    for (const auto &t : tasks)
+    {
+        int tat = t.finish_time; // Arrival = 0
+        int wt = tat - t.burst_time;
+        int rt = t.start_time; // Arrival = 0
+
+        totalTAT += tat;
+        totalWT += wt;
+        totalRT += rt;
+    }
+
+    cout << "\nMetrics:\n";
+    cout << "Average Turnaround Time: " << totalTAT / n << endl;
+    cout << "Average Waiting Time:    " << totalWT / n << endl;
+    cout << "Average Response Time:   " << totalRT / n << endl;
+}
+
 int main()
 {
     vector<Task> tasks = generateRandomTasks();
 
     cout << "\nFCFS Scheduling:" << endl;
     fcfs(tasks);
+    printMetrics(tasks);
 
-    cout << "\nRound Robin Scheduling (Quantum = 2):" << endl;
+    cout << "\nRound Robin Scheduling:" << endl;
+    int Q;
+    cout << "Enter Quantum for Round Robin: ";
+    cin >> Q;
+    cout << endl;
     // Reset remaining time for RR
     for (auto &t : tasks)
         t.remaining_time = t.burst_time, t.start_time = -1, t.finish_time = -1;
-    round_robin(tasks, 2);
+    round_robin(tasks, Q);
+    printMetrics(tasks);
 
     cout << "\nPriority Scheduling:" << endl;
     // Reset start/finish for priority
     for (auto &t : tasks)
         t.start_time = -1, t.finish_time = -1;
     priority_scheduling(tasks);
+    printMetrics(tasks);
 
     return 0;
 }
