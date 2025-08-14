@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <queue>
+#include <algorithm>
 using namespace std;
 
 class Task
@@ -11,10 +12,14 @@ public:
     int burst_time;
     int start_time;
     int finish_time;
+    int priority;
     int remaining_time;
 
     Task(string name, int burst_time)
         : name(name), burst_time(burst_time), remaining_time(burst_time), start_time(-1), finish_time(-1) {}
+
+    Task(string name, int burst_time, int priority)
+        : name(name), burst_time(burst_time), priority(priority), remaining_time(burst_time), start_time(-1), finish_time(-1) {}
 };
 
 // FCFS scheduling
@@ -69,6 +74,22 @@ void round_robin(vector<Task> &tasks, int quantum)
     }
 }
 
+// Priority Scheduling
+
+void priority_scheduling(vector<Task> &tasks)
+{
+    sort(tasks.begin(), tasks.end(), [](Task &a, Task &b)
+         { return a.priority < b.priority; });
+    int current_time = 0;
+    for (auto &task : tasks)
+    {
+        task.start_time = current_time;
+        current_time += task.burst_time;
+        task.finish_time = current_time;
+        cout << task.name << " (Priority " << task.priority << "): start at " << task.start_time << ", finish at " << task.finish_time << endl;
+    }
+}
+
 int main()
 {
     vector<Task> tasks1 = {
@@ -85,6 +106,13 @@ int main()
         Task("Task3", 8)};
     cout << "\nRound Robin Scheduling:" << endl;
     round_robin(tasks2, 2);
+
+    vector<Task> tasks3 = {
+        Task("Task1", 5, 3),
+        Task("Task2", 3, 1),
+        Task("Task3", 8, 2)};
+    cout << "\nPriority Scheduling:" << endl;
+    priority_scheduling(tasks3);
 
     return 0;
 }
