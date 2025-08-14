@@ -1,8 +1,0 @@
-{
-  "task_count": 5,
-  "burst_time_range": {
-    "min": 2,
-    "max": 10
-  },
-  "priority_enabled": true
-}
